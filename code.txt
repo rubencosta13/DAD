@@ -1,0 +1,637 @@
+
+// // ------------------ ------------------ ------------------
+// 1)
+// // ------------------ ------------------ ------------------
+
+/*
+<script src="js/basic.js"></script>
+*/
+
+const contentElement = document.getElementById('content')
+contentElement.textContent = 'Hello World'
+console.log('Hello World')
+
+
+
+// ------------------ ------------------ ------------------
+// 4)
+// ------------------ ------------------ ------------------
+
+function testScope() {  
+    console.log('testing Scope') 
+    var x = 1
+    let y = 2
+    const z = 3
+    if (true) {
+        var x = 4 
+        let y = 5 
+        const z = 6 
+        var newX = 7 
+        let newY = 8
+        const newZ = 9
+        console.log(x, y, z) 
+        console.log(newX, newY, newZ) 
+    }
+    console.log(x, y, z) 
+    console.log(newZ) 
+    console.log(newY) 
+    console.log(newX) 
+}
+
+
+// ------------------ ------------------ ------------------
+// 5)
+// ------------------ ------------------ ------------------
+
+function getTypeStringOf(value) {
+    let type = typeof value
+    if (type === 'object') {
+        type = Array.isArray(value) ? 'array' : 
+            value === null ? 'null' : 'object'
+    }
+    return type
+} 
+   
+function testCoercion(left, right, operator = '+') {
+
+    let result 
+    try {
+        switch (operator) {
+            case '+':
+                result = left + right
+                break
+            case '-':
+                result = left - right
+                break
+            case '*':
+                result = left * right       
+                break
+            case '/':
+                result = left / right
+                break
+            case '===':
+                result = left === right
+                break
+            case '!==':
+                result = left !== right
+                break
+            case '==':
+                result = left == right
+                break
+            case '!=':
+                result = left != right
+                break
+            case '??':
+                result = left ?? right
+                break
+            case '||':
+                result = left || right
+                break
+        }
+        console.log(`\
+${left} (${getTypeStringOf(left)})\
+ ${operator} \
+${right} (${getTypeStringOf(right)}) = \
+${result} (${getTypeStringOf(result)})`)
+    } catch (e) {
+        console.log(`\
+${left} (${getTypeStringOf(left)})\
+ ${operator} \
+${right} (${getTypeStringOf(right)}) = \
+Error: ${e.message}`)
+    }
+}
+
+
+// ------------------ ------------------ ------------------
+
+console.clear()
+testCoercion(2, 1, '+')
+testCoercion('2', 1, '+')
+testCoercion(1, '2', '+')
+testCoercion('a', 1, '+')
+testCoercion(2, 1, '-')
+testCoercion(1, '2', '-')
+testCoercion('2', 1, '-')
+testCoercion('a', 1, '-')
+
+
+// ------------------ ------------------ ------------------
+
+let values = ['a', '1', 0, 3, 3.14, 4n, true, false, null, undefined, [6, '7'], {a: 1}] 
+
+// ------------------ ------------------ ------------------
+
+let operators = ['+', '-', '*', '/']
+
+
+// ------------------ ------------------ ------------------
+// 7)
+// ------------------ ------------------ ------------------
+
+let values3 = [true, false, null, undefined, 1, 1.0, 1n, 0, 0.0, -0, 0n, NaN, Infinity, '', ' ', 'a', '1', '0', [], [2], {}, { a: 1 }]
+
+
+// ------------------ ------------------ ------------------
+// 10)
+// ------------------ ------------------ ------------------
+
+showArrayOnTable('data-table-1', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+
+
+
+// ------------------ ------------------ ------------------
+// 12)
+// ------------------ ------------------ ------------------
+
+const buildArrayOfIntegers = (total, random = false, min = 1, max = 100) => {
+    // if random is false, it will return an array of integers from (min) to (total + min - 1)
+    // e.g., buildArrayOfIntegers(5) => [1, 2, 3, 4, 5]
+    // e.g., buildArrayOfIntegers(5, false, 3) => [3, 4, 5, 6, 7]
+    // if random is true, it will return an array of random integers
+    // between min and max (inclusive) -
+    // e.g., buildArrayOfIntegers(5, true, 1, 10) => [3, 7, 1, 9, 4]
+    . . . 
+    return array
+}
+
+
+
+// ------------------ ------------------ ------------------
+// 13)
+// ------------------ ------------------ ------------------
+
+
+showArrayOnTable('data-table-2', [])
+let arrStudents = createArrayOfStudents(100)
+showArrayOnTable('data-table-1', arrStudents)
+
+
+
+
+// ------------------ ------------------ ------------------
+// 19)
+// ------------------ ------------------ ------------------
+
+const averageOptimizedFunction = (array) => {
+    let initialValue = {
+        counterApproved: 0,
+        sumApproved: 0,
+        avgApproved: 0,
+        counterNotApproved: 0,
+        sumNotApproved: 0,
+        avgNotApproved: 0,
+        counterAll: 0,
+        sumAll: 0,
+        avgAll: 0
+    }
+    const result = array.reduce((acc, student) => {
+        if (student.grade >= 10) {
+            acc.counterApproved++
+            acc.sumApproved += student.grade
+        } else {
+            acc.counterNotApproved++
+            acc.sumNotApproved += student.grade
+        }
+        return acc
+    }, initialValue)
+    result.avgApproved = result.sumApproved / result.counterApproved
+    result.avgNotApproved = result.sumNotApproved / result.counterNotApproved
+    result.counterAll = result.counterApproved + result.counterNotApproved
+    result.sumAll = result.sumApproved + result.sumNotApproved
+    result.avgAll = result.sumAll / result.counterAll
+    return result
+}
+averageOptimized = averageOptimizedFunction(arrStudents)
+
+console.log('Average grade of all students:', averageOptimized.avgAll)
+console.log('Average grade of approved students:', averageOptimized.avgApproved)
+console.log('Average grade of notApproved students:', averageOptimized.avgNotApproved)
+
+
+
+
+// ------------------ ------------------ ------------------
+// 24)
+// ------------------ ------------------ ------------------
+
+const person = {
+    firstName: 'John',
+    lastName: 'Doe',
+    dateOfBirth: new Date(1995, 8, 20), // September 20, 1995
+    fullName: function () {
+        return `${this.firstName} ${this.lastName}`
+    },
+    age: function () {
+        const today = new Date();
+        let age = today.getFullYear() - this.dateOfBirth.getFullYear();
+        let deltaM = today.getMonth() - this.dateOfBirth.getMonth()
+        if (deltaM < 0 || (deltaM === 0 && today.getDate() < this.dateOfBirth.getDate())) {
+            age--
+        }
+        return age
+    }
+}
+    
+
+
+// ------------------ ------------------ ------------------
+// 25)
+// ------------------ ------------------ ------------------
+
+
+console.clear()
+console.log(person.fullName())
+console.log(person.age())   
+person.lastName = 'Smith'
+console.log(person.fullName())
+
+
+// ------------------ ------------------ ------------------
+// 28)
+// ------------------ ------------------ ------------------
+
+const personB = randomPersonFactory()
+personB.contacts = {
+    email: `${personB.firstName.toLowerCase()}.${personB.lastName.toLowerCase()}@example.com`,
+    phone: '923 843 343'
+}
+personB.children = [`Richard ${personB.lastName}`,  `Mary ${personB.lastName}`, ]
+
+const copiedPersonB1 = clonePersonWitSpread(personB)
+const copiedPersonB2 = clonePersonWithAssign(personB)
+
+console.clear()
+console.log('personB', personB)
+console.log('copiedPersonB1', copiedPersonB1)
+console.log('copiedPersonB2', copiedPersonB2)
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - 
+
+personB.contacts.phone = '910 000 000'
+personB.firstName = 'João'
+personB.children.push('Daniel Oliveira')
+console.log('personB', personB)
+console.log('copiedPersonB1', copiedPersonB1)
+console.log('copiedPersonB2', copiedPersonB2)
+
+
+
+
+// ------------------ ------------------ ------------------
+// 29.1)
+// ------------------ ------------------ ------------------
+
+console.clear()
+const personC = randomPersonFactory()
+personC.contacts = {
+    email: `${personC.firstName.toLowerCase()}.${personC.lastName.toLowerCase()}@example.com`,
+    phone: '923 843 343'
+}
+personC.children = [`Charles ${personC.lastName}`,  `Ann ${personC.lastName}`, ]
+const deepCopiedPerson = structuredClone(personC)
+
+
+
+// ------------------ ------------------ ------------------
+// 29.2)
+// ------------------ ------------------ ------------------
+
+console.clear()
+const personC = randomPersonFactory()
+personC.contacts = {
+    email: `${personC.firstName.toLowerCase()}.${personC.lastName.toLowerCase()}@example.com`,
+    phone: '923 843 343'
+}
+personC.children = [`Charles ${personC.lastName}`,  `Ann ${personC.lastName}`, ]
+personC.age = undefined
+personC.fullName = undefined
+const deepCopiedPerson = structuredClone(personC)
+
+
+
+
+// ------------------ ------------------ ------------------
+// 29.3)
+// ------------------ ------------------ ------------------
+
+console.clear()
+console.log('personC', personC)
+console.log('deepCopiedPerson', deepCopiedPerson)
+personC.contacts.phone = '900 000 00'
+personC.firstName = 'Manuela'
+personC.children.push('Cristina Oliveira')
+console.log('personC', personC)
+console.log('deepCopiedPerson', deepCopiedPerson)
+
+showObjectOnTable('data-table-1', personC)
+showObjectOnTable('data-table-2', deepCopiedPerson)
+
+
+
+
+// ------------------ ------------------ ------------------
+// 30.1)
+// ------------------ ------------------ ------------------
+
+console.clear()
+const personD = randomPersonFactory()
+personD.contacts = {
+    email: `${personD.firstName.toLowerCase()}.${personD.lastName.toLowerCase()}@example.com`,
+    phone: '910 111 222'
+}
+personD.children = [`Pedro ${personD.lastName}`,  `Dany ${personD.lastName}`, ]
+
+
+
+
+// ------------------ ------------------ ------------------
+// 30.2)
+// ------------------ ------------------ ------------------
+
+const newPersonD = Object.create(personD)
+
+console.log('personD', personD)
+console.log('newPersonD', newPersonD)
+showObjectOnTable('data-table-1', personC)
+showObjectOnTable('data-table-2', newPersonD)
+
+
+
+// ------------------ ------------------ ------------------
+// 30.3)
+// ------------------ ------------------ ------------------
+
+console.clear()
+console.log('personD.firstName', personD.firstName)
+console.log('newPersonD.firstName', newPersonD.firstName)
+personD.firstName = 'Beatriz'
+console.log('personD.firstName', personD.firstName)
+console.log('newPersonD.firstName', newPersonD.firstName)
+newPersonD.firstName = 'Rita'
+console.log('personD.firstName', personD.firstName)
+console.log('newPersonD.firstName', newPersonD.firstName)
+console.log('personD', personD)
+console.log('newPersonD', newPersonD)
+
+
+
+// ------------------ ------------------ ------------------
+// 31)
+// ------------------ ------------------ ------------------
+
+// New object from prototype with its own properties
+// Creates a new object from an existing object. Methods are available on the prototype and
+// data properties are copied (shallow copy)as own properties
+
+function createObjFrom(object, overrides = {}) {
+    // Step 1: Create a new object whose prototype is object
+    const newObj = Object.create(object)
+
+    // Step 2: Copy (shallow) all *own, non-function* properties from object into newObj
+    for (const [key, value] of Object.entries(object)) {
+        if (typeof value !== "function") {
+            newObj[key] = structuredClone(value)  
+        }
+    }
+
+    // Step 3: Apply overrides (custom data)
+    Object.assign(newObj, overrides)
+    return newObj
+}
+
+- - - -- - - - 
+
+const originalPerson = randomPersonFactory()
+const people = []
+for (let i = 0; i < 5; i++) {
+    people.push(createObjFrom(originalPerson))
+}    
+people.push(createObjFrom(originalPerson, {lastName: 'Smith'}))    
+people[4].firstName = 'Alice'
+console.clear()
+console.log('originalPerson', originalPerson)
+console.log('people[3]', people[3])
+console.log('people[4]', people[4])
+console.log('people[5]', people[5])
+console.log('people', people)
+
+showObjectOnTable('data-table-1', originalPerson)
+showObjectOnTable('data-table-2', people[4])
+
+
+// ------------------ ------------------ ------------------
+// 32.3)
+// ------------------ ------------------ ------------------
+
+const studentsArray = []
+for (let i = 0; i < 2; i++) {
+    studentsArray.push(createObjFrom(student))
+}
+console.clear()
+console.log(student)
+console.log(studentsArray[1].disciplines[0].grade)
+studentsArray[1].firstName = 'Ann'
+studentsArray[1].disciplines[0].grade = 20
+console.log(studentsArray)
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
+
+
+
+// ------------------ ------------------ ------------------
+// )
+// ------------------ ------------------ ------------------
+
