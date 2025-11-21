@@ -1,0 +1,23 @@
+meta {
+  name: Update Game
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{url}}/games/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "type":"S",
+    "status":"E"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

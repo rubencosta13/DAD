@@ -2,6 +2,7 @@
 import AboutPage from '@/pages/about/AboutPage.vue'
 import SingleplayerGamePage from '@/pages/game/SingleplayerGamePage.vue'
 import HomePage from '@/pages/home/HomePage.vue'
+import LoginPage from '@/pages/login/LoginPage.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
@@ -26,6 +27,11 @@ const router = createRouter({
       path: '/about',
       name: 'about',
       component: AboutPage,
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: LoginPage,
     },
   ],
 })

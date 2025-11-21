@@ -1,0 +1,24 @@
+meta {
+  name: Create User
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{url}}/users
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name":"DAD User",
+    "password":"1234",
+    "email":"dad@example.com"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

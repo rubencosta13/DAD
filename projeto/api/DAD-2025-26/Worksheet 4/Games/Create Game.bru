@@ -1,0 +1,23 @@
+meta {
+  name: Create Game
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{url}}/games
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "type":"S",
+    "status":"PE"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

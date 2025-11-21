@@ -1,7 +1,11 @@
 <template>
+  <Toaster />
   <nav class="flex flex-row justify-between p-5 max-w-full align-middle">
     <div class="text-xl align-middle">
-      <router-link to="/"> 🧠 Memory Game</router-link>
+      <RouterLink to="/"> 🧠 Memory Game </RouterLink>
+      <span class="text-xs" v-if="authStore.currentUser"
+        >&nbsp;&nbsp;&nbsp; ({{ authStore.currentUser?.name }})
+      </span>
     </div>
     <NavigationMenu>
       <NavigationMenuList class="justify-around gap-20">
@@ -10,17 +14,27 @@
           <NavigationMenuContent>
             <li>
               <NavigationMenuLink as-child>
-                <router-link to="/games/singleplayer"> SinglePlayer Game </router-link>
+                <RouterLink to="/games/singleplayer">SinglePlayer</RouterLink>
               </NavigationMenuLink>
-              <NavigationMenuLink>
-                <router-link to="/games/multiplayer"> MultiPlayer Game </router-link>
+              <NavigationMenuLink as-child>
+                <RouterLink to="/">MultiPlayer</RouterLink>
               </NavigationMenuLink>
             </li>
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuLink>
-            <router-link to="/about"> About </router-link>
+            <RouterLink to="/about">About</RouterLink>
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+        <NavigationMenuItem v-if="!authStore.isLoggedIn">
+          <NavigationMenuLink>
+            <RouterLink to="/login">Login</RouterLink>
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+        <NavigationMenuItem v-else>
+          <NavigationMenuLink>
+            <a @click.prevent="logout">Logout</a>
           </NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>
@@ -42,8 +56,23 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu'
+import { Toaster } from '@/components/ui/sonner'
+import 'vue-sonner/style.css'
 import { RouterLink, RouterView } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
+import { toast } from 'vue-sonner'
+
+const authStore = useAuthStore()
+
+const logout = () => {
+  toast.promise(authStore.logout(), {
+    loading: 'Calling API',
+    success: () => {
+      return 'Logout Sucessfull '
+    },
+    error: (data) => `[API] Error saving game - ${data?.response?.data?.message}`,
+  })
+}
 </script>
 
 <style></style>
-`

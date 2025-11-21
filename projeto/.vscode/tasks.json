@@ -1,0 +1,59 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Create terminals",
+      "dependsOn": ["API", "Frontend", "WebSockets"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    },
+    {
+      "label": "API",
+      "type": "shell",
+      "command": "php artisan serve",
+      "options": {
+        "cwd": "${workspaceFolder}/api"
+      },
+      "isBackground": false,
+      "problemMatcher": [],
+      "icon": {
+        "id": "layers",
+        "color": "terminal.ansiRed"
+      }
+    },
+    {
+      "label": "Frontend",
+      "type": "shell",
+      "command": "yarn dev",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "isBackground": false,
+      "problemMatcher": [],
+      "icon": {
+        "id": "window",
+        "color": "terminal.ansiGreen"
+      }
+    },
+    {
+      "label": "WebSockets",
+      "type": "shell",
+      "command": "yarn dev",
+      "options": {
+        "cwd": "${workspaceFolder}/websockets"
+      },
+      "icon": {
+        "color": "terminal.ansiYellow",
+        "id": "globe"
+      },
+      "isBackground": false,
+
+      "problemMatcher": []
+    }
+  ]
+}
