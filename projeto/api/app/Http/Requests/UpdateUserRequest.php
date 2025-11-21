@@ -14,7 +14,6 @@ class UpdateUserRequest extends FormRequest
 
     public function rules(): array
     {
-        $user = $this->route('user');
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => [
@@ -22,9 +21,8 @@ class UpdateUserRequest extends FormRequest
                 'string',
                 'email',
                 'max:255',
-                Rule::unique('users')->ignore($user->id)
-            ],
-            'password' => ['sometimes', 'string', 'min:3'],
+                Rule::unique('users')->ignore($this->id)
+            ]
         ];
     }
 }

@@ -2,16 +2,13 @@
 
 namespace App\Models;
 
-use App\Models\User;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Game extends Model
 {
-    public function player1(): HasOne
-    {
-        return $this->hasOne(User::class, 'id', 'player1_id');
-    }
+    use HasFactory;
 
     protected $fillable = [
         'player1_id',
@@ -25,4 +22,19 @@ class Game extends Model
         'player1_moves',
         'player2_moves',
     ];
+
+    public function player1(): HasOne
+    {
+        return $this->hasOne(User::class, 'id', 'player1_id');
+    }
+
+    public function player2(): HasOne
+    {
+        return $this->hasOne(User::class, 'id', 'player2_id');
+    }
+
+    public function winner(): HasOne
+    {
+        return $this->hasOne(User::class, 'id', 'winner_id');
+    }
 }

@@ -1,12 +1,12 @@
 import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
-import { toast } from 'vue-sonner'
 import { useAPIStore } from './api'
 import { useAuthStore } from './auth'
 
 export const useGameStore = defineStore('game', () => {
   const apiStore = useAPIStore()
   const authStore = useAuthStore()
+
   const difficulties = ref([
     { value: 'easy', label: 'Easy', description: '4x2 grid' },
     { value: 'medium', label: 'Medium', description: '4x3 grid' },
@@ -23,6 +23,7 @@ export const useGameStore = defineStore('game', () => {
   const moves = ref(0)
   const beganAt = ref(undefined)
   const endedAt = ref(undefined)
+  const selectedTheme = ref(null)
 
   const isGameComplete = computed(() => {
     if (cards.value.length === 0) return false
@@ -43,9 +44,11 @@ export const useGameStore = defineStore('game', () => {
     const boardOptions = options.slice(0, numPairs)
 
     let idCounter = 0
-    boardOptions.forEach((option) => {
-      cards.value.push({ id: idCounter++, ...option })
-      cards.value.push({ id: idCounter++, ...option })
+    boardOptions.forEach((option, index) => {
+      const imageUrl = selectedTheme.value?.cards?.[index]?.face_image_url || null
+
+      cards.value.push({ id: idCounter++, ...option, imageUrl })
+      cards.value.push({ id: idCounter++, ...option, imageUrl })
     })
 
     for (let i = cards.value.length - 1; i > 0; i--) {
@@ -75,7 +78,6 @@ export const useGameStore = defineStore('game', () => {
     const [first, second] = flippedCards.value
     const firstCard = cards.value.find((c) => c.id === first)
     const secondCard = cards.value.find((c) => c.id === second)
-
     if (firstCard.face === secondCard.face) {
       matchedPairs.value.push(first, second)
       firstCard.matched = true
@@ -90,30 +92,24 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
+  const saveGame = async () => {
+    const game = {
+      type: 'S',
+      status: 'E',
+      player1_moves: moves.value,
+      began_at: beganAt.value,
+      ended_at: endedAt.value,
+      total_time: Math.ceil((endedAt.value - beganAt.value) / 1000),
+      player1_id: authStore.currentUser ? authStore.currentUser.id : undefined,
+    }
+    await apiStore.postGame(game)
+  }
+
   watch(isGameComplete, (value) => {
     if (value) {
       endedAt.value = new Date()
     }
   })
-
-  const saveGame = async () => {
-    const game = {
-      type: 'S',
-      status: 'E',
-      player1_id: authStore.currentUser ? authStore.currentUser.id : undefined,
-      player1_moves: moves.value,
-      began_at: beganAt.value,
-      ended_at: endedAt.value,
-      total_time: Math.ceil((endedAt.value - beganAt.value) / 1000),
-    }
-    toast.promise(apiStore.postGame(game), {
-      loading: 'Sending data to API...',
-      success: () => {
-        return `[API] Game saved successfully`
-      },
-      error: (data) => `[API] Error saving game - ${data?.response?.data?.message}`,
-    })
-  }
 
   return {
     difficulties,
@@ -123,7 +119,8 @@ export const useGameStore = defineStore('game', () => {
     isGameComplete,
     setBoard,
     flipCard,
-    saveGame,
     checkForMatch,
+    saveGame,
+    selectedTheme,
   }
 })

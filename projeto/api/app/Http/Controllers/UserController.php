@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
-use App\Http\Resources\UserResource;
+use Illuminate\Http\Request;
 use App\Models\User;
+use App\Http\Resources\UserResource;
+use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
@@ -14,7 +16,6 @@ class UserController extends Controller
      */
     public function index()
     {
-        // Return a collection of users using the UserResource
         return UserResource::collection(User::all());
     }
 
@@ -24,7 +25,6 @@ class UserController extends Controller
     public function store(StoreUserRequest $request)
     {
         $user = User::create($request->validated());
-        // Return the newly created user using UserResource
         return new UserResource($user);
     }
 
@@ -33,7 +33,6 @@ class UserController extends Controller
      */
     public function show(User $user)
     {
-        // Return the user using UserResource
         return new UserResource($user);
     }
 
@@ -43,7 +42,6 @@ class UserController extends Controller
     public function update(UpdateUserRequest $request, User $user)
     {
         $user->update($request->validated());
-        // Return the updated user using UserResource
         return new UserResource($user);
     }
 
@@ -54,4 +52,17 @@ class UserController extends Controller
     {
         //
     }
+
+public function patchPhotoURL(Request $request, User $user)
+{
+    $data = $request->validate(['photo_url' => 'required|string']);
+    if ($user->photo_url) {
+        if (Storage::disk('public')->exists('photos/' . $user->photo_url)) {
+            Storage::disk('public')->delete('photos/' . $user->photo_url);
+        }
+    }
+    $user->photo_url = basename($data['photo_url']);
+    $user->save();
+    return new UserResource($user);
+}
 }

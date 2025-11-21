@@ -40,7 +40,7 @@ class StoreGameRequest extends FormRequest
             'player2_moves' => ['nullable', 'integer'],
             'began_at' => ['nullable', 'date'],
             'ended_at' => ['nullable', 'date'],
-            'total_time' => ['nullable', 'integer'],            
+            'total_time' => ['nullable', 'integer'],
         ];
     }
 

@@ -1,23 +1,29 @@
-<template>
-  <div class="gap-10 grid grid-cols-4 m-auto p-4 pt-10 max-w-lg">
-    <div v-for="cardValue in cards" :key="cardValue.id">
-      <MemoryCard :card="cardValue" @clicked="handleCardClick" />
-    </div>
-  </div>
-</template>
-
 <script setup>
-import { ref } from 'vue'
-import MemoryCard from './MemoryCard.vue'
+import MemoryCard from './MemoryCard.vue';
+
+const props = defineProps({
+    cards: {
+        type: Array,
+        required: true
+    }
+})
+
 const emits = defineEmits(['flipCard'])
 
 const handleCardClick = (card) => {
   emits('flipCard', card)
 }
-defineProps({
-  cards: {
-    type: Array,
-    required: true,
-  },
-})
 </script>
+
+
+<template>
+    <div class="m-auto pt-10 grid gap-10 p-4 max-w-lg grid-cols-4">
+        <MemoryCard
+        @clicked="handleCardClick"
+        v-for="item in cards"
+        :card="item"
+        :key="item.id"/>
+    </div>
+</template>
+
+
